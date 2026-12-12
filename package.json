@@ -1,0 +1,29 @@
+{
+  "name": "@devjucs/design-system",
+  "version": "1.0.0",
+  "description": "Design system da marca DevJucs",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "exports": {
+    ".": "./js/devjucs.js",
+    "./css": "./css/devjucs.css",
+    "./tailwind": "./css/tailwind.css",
+    "./tokens": "./tokens.json",
+    "./logo/*": "./logo/*",
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "css",
+    "js",
+    "fonts",
+    "logo",
+    "tokens.json"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "claude-design": "node scripts/claude-design.mjs"
+  }
+}

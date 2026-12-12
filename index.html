@@ -1,0 +1,388 @@
+<!doctype html>
+<!-- Gerado por scripts/build.mjs. Não editar à mão. -->
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design system DevJucs</title>
+    <link rel="icon" href="logo/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/devjucs.css" />
+    <style>
+      body { margin: 0; }
+      header { position: sticky; top: 0; z-index: 10; background: var(--color-surface); border-bottom: 1px solid var(--color-outline); }
+      header > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; }
+      main { max-width: 1100px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 56px; }
+      section { display: flex; flex-direction: column; gap: 24px; }
+      section > p { margin: 0; max-width: 78ch; color: var(--color-on-surface-variant); }
+      pre { margin: 0; padding: 16px; overflow-x: auto; font-size: 13px; background: var(--color-surface); border: 1px solid var(--color-outline-variant); }
+      summary { cursor: pointer; font-size: 14px; color: var(--color-label); min-height: 32px; }
+      .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+      .swatch { display: flex; gap: 12px; font-size: 12px; color: var(--color-on-surface-variant); }
+      .swatch i { flex: 0 0 48px; height: 48px; border: 1px solid var(--color-outline); }
+      .swatch strong { display: block; font-size: 14px; color: var(--color-on-surface); }
+      .logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+      .logos div { display: flex; align-items: center; justify-content: center; gap: 32px; min-height: 180px; border: 1px solid var(--color-outline); }
+    </style>
+    <script type="module">
+      import * as devjucs from './js/devjucs.js';
+      const { restoreTheme, theme, reveal, scrollProgress, crosshair, stack, DRAWINGS } = devjucs;
+      restoreTheme();
+      document.querySelector('#tema').addEventListener('click', () =>
+        theme(theme() === 'planta' ? 'papel' : 'planta'),
+      );
+      reveal();
+      scrollProgress(document.querySelector('header'));
+      {
+        const name = document.querySelector('.dj-ink');
+        new ResizeObserver(() => {
+          document.querySelector('[data-width]').textContent = name.offsetWidth + ' px';
+        }).observe(name);
+      }
+      {
+        const layers = [
+          { name: 'Frontend', drawing: DRAWINGS.ecra },
+          { name: 'Backend', drawing: DRAWINGS.servicos },
+          { name: 'Dados', drawing: DRAWINGS.tabela },
+        ];
+        const { toggle } = stack(document.querySelector('#pilha'), layers, (index) => {
+          document.querySelector('#legenda').textContent = layers[index].name;
+        });
+        document.querySelector('#montar').addEventListener('click', () => toggle());
+      }
+      {
+        crosshair(document.querySelector('#area'));
+      }
+    </script>
+  </head>
+  <body class="dj-page">
+    <header>
+      <div>
+        <strong class="text-card-title">Design system DevJucs</strong>
+        <button type="button" class="dj-tag" id="tema">Mudar tema</button>
+      </div>
+      <div class="dj-ruler" aria-hidden="true"></div>
+    </header>
+    <main>
+      <section>
+        <div class="dj-section-title"><h2>Logo</h2><span aria-hidden="true">[ 001 ]</span></div>
+        <div class="logos">
+          <div style="background: #f8fafc"><img src="logo/horizontal-papel.svg" alt="DevJucs" height="64" /></div>
+          <div style="background: #14233a"><img src="logo/horizontal-planta.svg" alt="DevJucs" height="64" /></div>
+          <div style="background: #f8fafc"><img src="logo/simbolo-papel.svg" alt="" height="96" /><img src="logo/simbolo-papel.svg" alt="" height="32" /><img src="logo/simbolo-papel.svg" alt="" height="16" /></div>
+          <div style="background: #f8fafc"><img src="logo/icone-app.svg" alt="" height="112" /><img src="logo/simbolo-preto.svg" alt="" height="64" /></div>
+        </div>
+      </section>
+      <section>
+        <div class="dj-section-title"><h2>Cores</h2><span aria-hidden="true">[ 002 ]</span></div>
+        <div class="swatches">
+          <div class="swatch"><i style="background: var(--color-primary)"></i><span><strong>color-primary</strong>Tinta da marca: contornos das folhas, botão principal, títulos de cartão e o D do logo.</span></div>
+          <div class="swatch"><i style="background: var(--color-secondary)"></i><span><strong>color-secondary</strong>O único acento: o que está activo, seleccionado ou debaixo do rato, e o J do logo. Nunca em grandes áreas de texto.</span></div>
+          <div class="swatch"><i style="background: var(--color-tertiary)"></i><span><strong>color-tertiary</strong>Só para confirmar que algo correu bem.</span></div>
+          <div class="swatch"><i style="background: var(--color-error)"></i><span><strong>color-error</strong>Só para erros, sempre com texto a explicar.</span></div>
+          <div class="swatch"><i style="background: var(--color-background)"></i><span><strong>color-background</strong>Fundo da página, por baixo da grelha.</span></div>
+          <div class="swatch"><i style="background: var(--color-surface)"></i><span><strong>color-surface</strong>Folhas, cabeçalho e rodapé.</span></div>
+          <div class="swatch"><i style="background: var(--color-surface-container)"></i><span><strong>color-surface-container</strong>Etiquetas, datas e estados.</span></div>
+          <div class="swatch"><i style="background: var(--color-control)"></i><span><strong>color-control</strong>Fundo dos botões secundários e dos campos.</span></div>
+          <div class="swatch"><i style="background: var(--color-on-surface)"></i><span><strong>color-on-surface</strong>Títulos e texto principal.</span></div>
+          <div class="swatch"><i style="background: var(--color-on-surface-variant)"></i><span><strong>color-on-surface-variant</strong>Texto corrido.</span></div>
+          <div class="swatch"><i style="background: var(--color-on-primary)"></i><span><strong>color-on-primary</strong>Texto sobre color-primary.</span></div>
+          <div class="swatch"><i style="background: var(--color-label)"></i><span><strong>color-label</strong>Números de folha, cotas e legendas. É o cinzento mais claro permitido em texto.</span></div>
+          <div class="swatch"><i style="background: var(--color-outline)"></i><span><strong>color-outline</strong>Linhas, contornos e traço dos desenhos. Não usar em texto pequeno.</span></div>
+          <div class="swatch"><i style="background: var(--color-outline-variant)"></i><span><strong>color-outline-variant</strong>Linhas de apoio: sublinhado dos títulos, régua e eixos tracejados. Só decoração.</span></div>
+          <div class="swatch"><i style="background: var(--grid-line)"></i><span><strong>grid-line</strong>Grelha de 40 px do fundo.</span></div>
+          <div class="swatch"><i style="background: var(--grid-cell)"></i><span><strong>grid-cell</strong>Célula da grelha debaixo da mira.</span></div>
+        </div>
+      </section>
+      <section>
+        <div class="dj-section-title"><h2>Tipografia</h2><span aria-hidden="true">[ 003 ]</span></div>
+        <div><div class="text-display">Juciano Silva</div><span class="text-ui-label" style="color: var(--color-label)">text-display. Um por página. 44 px no telemóvel.</span></div>
+        <div><div class="text-title">Experiência</div><span class="text-ui-label" style="color: var(--color-label)">text-title. Título de secção.</span></div>
+        <div><div class="text-lead">Full Stack Software Developer</div><span class="text-ui-label" style="color: var(--color-label)">text-lead. Frase de apoio ao título.</span></div>
+        <div><div class="text-card-title">Assessment Platform</div><span class="text-ui-label" style="color: var(--color-label)">text-card-title. Título de folha e de experiência.</span></div>
+        <div><div class="text-body">Desenvolvo aplicações empresariais, APIs e soluções web.</div><span class="text-ui-label" style="color: var(--color-label)">text-body. Texto corrido, até 78 caracteres por linha.</span></div>
+        <div><div class="text-code-label">[ 003 ]</div><span class="text-ui-label" style="color: var(--color-label)">text-code-label. Etiquetas, datas, botões e números de folha.</span></div>
+        <div><div class="text-ui-label">01 FRONTEND</div><span class="text-ui-label" style="color: var(--color-label)">text-ui-label. Cotas e legendas. O tamanho mínimo.</span></div>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Nome com cota</h2><span aria-hidden="true">[ 004 ]</span></div>
+        <p>Título principal que começa a contorno e se enche de tinta, com uma cota a medir a largura. É a assinatura da abertura.</p>
+        <div>
+<div style="display: inline-flex; flex-direction: column; gap: 6px">
+  <h1 class="dj-ink" data-text="DevJucs">DevJucs</h1>
+  <div class="dj-dimension" aria-hidden="true"><span data-width></span></div>
+</div>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div style="display: inline-flex; flex-direction: column; gap: 6px">
+  &lt;h1 class="dj-ink" data-text="DevJucs">DevJucs&lt;/h1>
+  &lt;div class="dj-dimension" aria-hidden="true">&lt;span data-width>&lt;/span>&lt;/div>
+&lt;/div>
+
+const name = document.querySelector('.dj-ink');
+new ResizeObserver(() => {
+  document.querySelector('[data-width]').textContent = name.offsetWidth + ' px';
+}).observe(name);</code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Pilha de camadas</h2><span aria-hidden="true">[ 005 ]</span></div>
+        <p>Vista explodida das camadas de um sistema. Escolher uma camada destaca-a; <code>toggle()</code> monta e separa as placas.</p>
+        <div>
+<div id="pilha"></div>
+<p id="legenda" aria-live="polite" style="margin: 0"></p>
+<button type="button" class="dj-tag" id="montar">Montar ou separar</button>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div id="pilha">&lt;/div>
+&lt;p id="legenda" aria-live="polite" style="margin: 0">&lt;/p>
+&lt;button type="button" class="dj-tag" id="montar">Montar ou separar&lt;/button>
+
+const layers = [
+  { name: 'Frontend', drawing: DRAWINGS.ecra },
+  { name: 'Backend', drawing: DRAWINGS.servicos },
+  { name: 'Dados', drawing: DRAWINGS.tabela },
+];
+const { toggle } = stack(document.querySelector('#pilha'), layers, (index) => {
+  document.querySelector('#legenda').textContent = layers[index].name;
+});
+document.querySelector('#montar').addEventListener('click', () => toggle());</code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Botão</h2><span aria-hidden="true">[ 006 ]</span></div>
+        <p>Botão que se levanta e mostra a folha laranja por baixo. O invólucro <code>.dj-btn</code> é a folha; o <code>&lt;button></code> ou <code>&lt;a></code> fica lá dentro.</p>
+        <div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+  <span class="dj-btn dj-btn--primary"><button type="button">Guardar</button></span>
+  <span class="dj-btn"><a href="#">GitHub</a></span>
+  <span class="dj-btn"><button type="button" disabled>A guardar</button></span>
+</div>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div style="display: flex; flex-wrap: wrap; gap: 16px">
+  &lt;span class="dj-btn dj-btn--primary">&lt;button type="button">Guardar&lt;/button>&lt;/span>
+  &lt;span class="dj-btn">&lt;a href="#">GitHub&lt;/a>&lt;/span>
+  &lt;span class="dj-btn">&lt;button type="button" disabled>A guardar&lt;/button>&lt;/span>
+&lt;/div></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Folha</h2><span aria-hidden="true">[ 007 ]</span></div>
+        <p>O cartão da marca: uma folha de papel com outra por trás. Ao passar o rato afastam-se e a de trás fica laranja.</p>
+        <div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+  <div class="dj-sheet">
+    <article>
+      <h3 class="text-card-title" style="margin: 0 0 8px">DevJucs</h3>
+      <p style="margin: 0">Site público e painel de administração próprio.</p>
+    </article>
+  </div>
+  <div class="dj-sheet is-selected">
+    <article>
+      <h3 class="text-card-title" style="margin: 0 0 8px">Seleccionada</h3>
+      <p style="margin: 0">A folha de trás fica em destaque.</p>
+    </article>
+  </div>
+</div>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+  &lt;div class="dj-sheet">
+    &lt;article>
+      &lt;h3 class="text-card-title" style="margin: 0 0 8px">DevJucs&lt;/h3>
+      &lt;p style="margin: 0">Site público e painel de administração próprio.&lt;/p>
+    &lt;/article>
+  &lt;/div>
+  &lt;div class="dj-sheet is-selected">
+    &lt;article>
+      &lt;h3 class="text-card-title" style="margin: 0 0 8px">Seleccionada&lt;/h3>
+      &lt;p style="margin: 0">A folha de trás fica em destaque.&lt;/p>
+    &lt;/article>
+  &lt;/div>
+&lt;/div></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Etiqueta</h2><span aria-hidden="true">[ 008 ]</span></div>
+        <p>Uma tecnologia, um tema, um filtro. Em <code>&lt;span></code> só informa; em <code>&lt;button></code> abre ou filtra, e ganha o canto marcado.</p>
+        <div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+  <span class="dj-tag">SQLite</span>
+  <button type="button" class="dj-tag" aria-pressed="false">Angular</button>
+  <button type="button" class="dj-tag" aria-pressed="true">C#</button>
+  <span class="dj-tag dj-tag--bracket">Docker</span>
+</div>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div style="display: flex; flex-wrap: wrap; gap: 8px">
+  &lt;span class="dj-tag">SQLite&lt;/span>
+  &lt;button type="button" class="dj-tag" aria-pressed="false">Angular&lt;/button>
+  &lt;button type="button" class="dj-tag" aria-pressed="true">C#&lt;/button>
+  &lt;span class="dj-tag dj-tag--bracket">Docker&lt;/span>
+&lt;/div></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Estado</h2><span aria-hidden="true">[ 009 ]</span></div>
+        <p>Datas e estados curtos. <code>.dj-status--live</code> acrescenta o quadrado a piscar do que ainda decorre.</p>
+        <div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+  <span class="dj-status dj-status--live">Em andamento</span>
+  <span class="dj-status">Concluído</span>
+  <span class="dj-status">09/2025 - Presente</span>
+</div>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div style="display: flex; flex-wrap: wrap; gap: 8px">
+  &lt;span class="dj-status dj-status--live">Em andamento&lt;/span>
+  &lt;span class="dj-status">Concluído&lt;/span>
+  &lt;span class="dj-status">09/2025 - Presente&lt;/span>
+&lt;/div></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Campo</h2><span aria-hidden="true">[ 010 ]</span></div>
+        <p>Campo de formulário desenhado só com a margem esquerda e a linha de baixo, como uma cota.</p>
+        <div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
+  <label class="dj-field">Nome<input type="text" value="Juciano Silva" /></label>
+  <label class="dj-field">
+    Link
+    <input type="text" value="devjucs" aria-invalid="true" aria-describedby="erro-link" />
+    <span class="dj-field__error" id="erro-link">Começa por https://</span>
+  </label>
+</div>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
+  &lt;label class="dj-field">Nome&lt;input type="text" value="Juciano Silva" />&lt;/label>
+  &lt;label class="dj-field">
+    Link
+    &lt;input type="text" value="devjucs" aria-invalid="true" aria-describedby="erro-link" />
+    &lt;span class="dj-field__error" id="erro-link">Começa por https://&lt;/span>
+  &lt;/label>
+&lt;/div></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Menu</h2><span aria-hidden="true">[ 011 ]</span></div>
+        <p>Ligações que ganham parênteses rectos quando estão activas ou debaixo do rato.</p>
+        <div>
+<nav aria-label="Principal">
+  <ul class="dj-nav">
+    <li><a href="#" aria-current="page">Sobre</a></li>
+    <li><a href="#">Experiência</a></li>
+    <li><a href="#">Projectos</a></li>
+  </ul>
+</nav>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;nav aria-label="Principal">
+  &lt;ul class="dj-nav">
+    &lt;li>&lt;a href="#" aria-current="page">Sobre&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#">Experiência&lt;/a>&lt;/li>
+    &lt;li>&lt;a href="#">Projectos&lt;/a>&lt;/li>
+  &lt;/ul>
+&lt;/nav></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Título de secção</h2><span aria-hidden="true">[ 012 ]</span></div>
+        <p>Título com o número da folha, como nas peças de um projecto técnico. A linha desenha-se quando a secção aparece (<code>reveal()</code>).</p>
+        <div>
+<div class="dj-section-title">
+  <h2>Experiência</h2>
+  <span aria-hidden="true">[ 003 ]</span>
+</div>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div class="dj-section-title">
+  &lt;h2>Experiência&lt;/h2>
+  &lt;span aria-hidden="true">[ 003 ]&lt;/span>
+&lt;/div></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Texto com parêntese</h2><span aria-hidden="true">[ 013 ]</span></div>
+        <p>Texto corrido marcado à esquerda por um parêntese recto. Para o parágrafo que apresenta alguém ou alguma coisa.</p>
+        <div>
+<p class="dj-bracket" style="margin: 0">
+  Desenvolvo aplicações empresariais, APIs e soluções web com .NET, Angular e NestJS.
+</p>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;p class="dj-bracket" style="margin: 0">
+  Desenvolvo aplicações empresariais, APIs e soluções web com .NET, Angular e NestJS.
+&lt;/p></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Linha do tempo</h2><span aria-hidden="true">[ 014 ]</span></div>
+        <p>Percurso em que a linha se pinta à medida que se lê. <code>scrollProgress()</code> actualiza <code>--progress</code> e marca com <code>.is-reached</code> o que já foi alcançado.</p>
+        <div>
+<ol class="dj-timeline" style="--progress: 0.5">
+  <li class="is-reached">
+    <h3 class="text-card-title" style="margin: 0 0 8px">Software Developer</h3>
+    <span class="dj-status">09/2025 - Presente</span>
+  </li>
+  <li>
+    <h3 class="text-card-title" style="margin: 0 0 8px">Desenvolvedor .NET</h3>
+    <span class="dj-status">05/2025 - 10/2025</span>
+  </li>
+</ol>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;ol class="dj-timeline" style="--progress: 0.5">
+  &lt;li class="is-reached">
+    &lt;h3 class="text-card-title" style="margin: 0 0 8px">Software Developer&lt;/h3>
+    &lt;span class="dj-status">09/2025 - Presente&lt;/span>
+  &lt;/li>
+  &lt;li>
+    &lt;h3 class="text-card-title" style="margin: 0 0 8px">Desenvolvedor .NET&lt;/h3>
+    &lt;span class="dj-status">05/2025 - 10/2025&lt;/span>
+  &lt;/li>
+&lt;/ol></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Régua</h2><span aria-hidden="true">[ 015 ]</span></div>
+        <p>Régua no fundo do cabeçalho que mede quanto da página já foi lido. <code>scrollProgress()</code> actualiza <code>--progress</code>.</p>
+        <div>
+<div class="dj-ruler" style="--progress: 0.4" aria-hidden="true"></div>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div class="dj-ruler" style="--progress: 0.4" aria-hidden="true">&lt;/div></code></pre>
+        </details>
+      </section>
+      <section class="dj-reveal">
+        <div class="dj-section-title"><h2>Mira</h2><span aria-hidden="true">[ 016 ]</span></div>
+        <p>Cruz com coordenadas que segue o rato, para zonas amplas como a abertura. Não aparece em ecrãs tácteis.</p>
+        <div>
+<div id="area" style="position: relative; min-height: 180px; padding: 16px; border: 1px solid var(--color-outline)">
+  Passa o rato por aqui.
+</div>
+        </div>
+        <details>
+          <summary>Código</summary>
+          <pre><code>&lt;div id="area" style="position: relative; min-height: 180px; padding: 16px; border: 1px solid var(--color-outline)">
+  Passa o rato por aqui.
+&lt;/div>
+
+crosshair(document.querySelector('#area'));</code></pre>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

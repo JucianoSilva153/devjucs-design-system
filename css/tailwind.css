@@ -1,0 +1,20 @@
+/* Gerado por scripts/build.mjs a partir de tokens.json. Não editar à mão. */
+
+@theme inline reference {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-tertiary: var(--color-tertiary);
+  --color-error: var(--color-error);
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-container: var(--color-surface-container);
+  --color-control: var(--color-control);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-on-primary: var(--color-on-primary);
+  --color-label: var(--color-label);
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
