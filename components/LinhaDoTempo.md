@@ -7,11 +7,11 @@ Percurso em que a linha se pinta à medida que se lê. `scrollProgress()` actual
 ```html
 <ol class="dj-timeline" style="--progress: 0.5">
   <li class="is-reached">
-    <h3 class="text-card-title" style="margin: 0 0 8px">Software Developer</h3>
+    <h3 class="dj-text-card-title" style="margin: 0 0 8px">Software Developer</h3>
     <span class="dj-status">09/2025 - Presente</span>
   </li>
   <li>
-    <h3 class="text-card-title" style="margin: 0 0 8px">Desenvolvedor .NET</h3>
+    <h3 class="dj-text-card-title" style="margin: 0 0 8px">Desenvolvedor .NET</h3>
     <span class="dj-status">05/2025 - 10/2025</span>
   </li>
 </ol>

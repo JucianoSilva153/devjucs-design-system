@@ -39,19 +39,24 @@
   border-radius: 0;
   background-color: var(--color-control);
   color: var(--color-primary);
-  font: 700 14px/1.5 var(--font-body);
+  font: 600 14px/1.5 var(--font-body);
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 120ms ease;
+  transition: transform 100ms ease;
 }
 
 .dj-btn:hover > :not(:disabled) {
   transform: translate(-4px, -4px);
 }
 
-.dj-btn:active > :not(:disabled) {
-  transform: none;
+/* Cresce em vez de se levantar: para o botão principal */
+.dj-btn--grow:hover > :not(:disabled) {
+  transform: scale(1.08);
+}
+
+.dj-btn:active {
+  transform: scale(0.9);
 }
 
 .dj-btn--primary > * {
@@ -126,6 +131,7 @@
 }
 
 .dj-tag--bracket {
+  padding: 3px 8px;
   background-color: transparent;
   font-size: 14px;
 }
@@ -234,6 +240,12 @@ button.dj-tag[aria-pressed='true'] {
   width: 8px;
   border: 2px solid var(--color-primary);
   border-right: 0;
+  clip-path: inset(0);
+  transition: clip-path 900ms 150ms ease-out;
+}
+
+.dj-bracket.is-pending::before {
+  clip-path: inset(0 0 100% 0);
 }
 
 /* ---------- Campo ---------- */
@@ -286,7 +298,7 @@ button.dj-tag[aria-pressed='true'] {
   align-items: center;
   min-height: var(--control-height);
   color: var(--color-on-surface-variant);
-  font: 700 16px/1.5 var(--font-body);
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -515,6 +527,11 @@ button.dj-tag[aria-pressed='true'] {
   transition: transform var(--duration-slow) cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
+.dj-stack line {
+  stroke: var(--color-outline-variant);
+  stroke-dasharray: 4 5;
+}
+
 .dj-stack path {
   fill: var(--color-surface);
   stroke: var(--color-primary);
@@ -543,18 +560,19 @@ button.dj-tag[aria-pressed='true'] {
 }
 
 .dj-stack button {
+  --line: 10px;
   position: absolute;
   left: 68%;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   min-height: 40px;
   margin-top: -20px;
   padding: 0;
   border: 0;
   background: none;
   color: var(--color-label);
-  font: 400 13px/1.4 var(--font-body);
+  font: 400 13px/1.5 var(--font-body);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -564,21 +582,39 @@ button.dj-tag[aria-pressed='true'] {
 
 .dj-stack button::before {
   content: '';
-  width: 24px;
+  width: var(--line);
   height: 1px;
   background-color: currentColor;
   transition: width var(--duration-base);
 }
 
 .dj-stack button[aria-pressed='true'] {
+  --line: 16px;
   color: var(--color-secondary);
 }
 
-.dj-stack button[aria-pressed='true']::before {
-  width: 36px;
+@media (min-width: 40rem) {
+  .dj-stack button {
+    --line: 24px;
+    gap: 10px;
+  }
+
+  .dj-stack button[aria-pressed='true'] {
+    --line: 36px;
+  }
 }
 
 /* ---------- Movimento ---------- */
+/* Cursor de texto a piscar, no fim de uma linha de código */
+.dj-caret {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-bottom: -2px;
+  background-color: var(--color-secondary);
+  animation: dj-blink 1.2s steps(1) infinite;
+}
+
 .dj-reveal {
   transition:
     opacity 600ms,

@@ -70,7 +70,7 @@ ${sorted
   <body class="dj-page">
     <header>
       <div>
-        <strong class="text-card-title">Design system DevJucs</strong>
+        <strong class="dj-text-card-title">Design system DevJucs</strong>
         <button type="button" class="dj-tag" id="tema">Mudar tema</button>
       </div>
       <div class="dj-ruler" aria-hidden="true"></div>
@@ -97,7 +97,7 @@ ${tokens.type.groups
   .flatMap(({ styles }) => styles)
   .map(
     ({ name, sample, usage }) =>
-      `        <div><div class="${name}">${sample}</div><span class="text-ui-label" style="color: var(--color-label)">${name}. ${inline(usage)}</span></div>`,
+      `        <div><div class="${name}">${sample}</div><span class="dj-text-ui-label" style="color: var(--color-label)">${name}. ${inline(usage)}</span></div>`,
   )
   .join('\n')}
       </section>

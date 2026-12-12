@@ -1,7 +1,8 @@
 // Comportamentos da marca, sem dependências. Cada função devolve outra que a desliga.
 
-/** Falso para quem pediu menos movimento no sistema. */
-export const motionAllowed = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Falso para quem pediu menos movimento no sistema (e onde não há como saber, como nos testes). */
+export const motionAllowed = () =>
+  typeof matchMedia === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Tema actual: 'papel' ou 'planta'. Com argumento, muda-o e guarda a escolha no navegador. */
 export function theme(next) {
@@ -27,7 +28,7 @@ export function restoreTheme() {
   }
 }
 
-/** Anima .dj-reveal e .dj-section-title na primeira vez que aparecem no ecrã. */
+/** Anima .dj-reveal, .dj-section-title e .dj-bracket na primeira vez que aparecem no ecrã. */
 export function reveal(root = document) {
   if (!motionAllowed()) return () => {};
   const observer = new IntersectionObserver(
@@ -40,7 +41,7 @@ export function reveal(root = document) {
     },
     { rootMargin: '0px 0px -8% 0px' },
   );
-  for (const element of root.querySelectorAll('.dj-reveal, .dj-section-title')) {
+  for (const element of root.querySelectorAll('.dj-reveal, .dj-section-title, .dj-bracket')) {
     // O que já está visível não se esconde para voltar a aparecer.
     if (element.getBoundingClientRect().top < innerHeight) continue;
     element.classList.add('is-pending');
@@ -133,7 +134,7 @@ export const DRAWINGS = {
 /**
  * Pilha de camadas em vista explodida dentro de `element`.
  * layers: [{ name, drawing? }], de cima para baixo. onSelect recebe o índice escolhido.
- * Devolve { select, toggle }.
+ * Devolve { select, toggle }; toggle() monta ou separa as placas e diz se ficaram separadas.
  */
 export function stack(element, layers, onSelect = () => {}) {
   const TOP = 94;
@@ -150,6 +151,8 @@ export function stack(element, layers, onSelect = () => {}) {
     return parent ? parent.appendChild(node) : node;
   };
   const svg = svgNode('svg', { viewBox: `0 0 520 ${height}`, 'aria-hidden': 'true' });
+
+  for (const x of [10, 350]) svgNode('line', { x1: x, x2: x, y1: TOP, y2: height - BOTTOM }, svg);
 
   const plates = layers.map(({ drawing }) => {
     const plate = svgNode('g', {});

@@ -57,7 +57,7 @@
   <body class="dj-page">
     <header>
       <div>
-        <strong class="text-card-title">Design system DevJucs</strong>
+        <strong class="dj-text-card-title">Design system DevJucs</strong>
         <button type="button" class="dj-tag" id="tema">Mudar tema</button>
       </div>
       <div class="dj-ruler" aria-hidden="true"></div>
@@ -95,13 +95,13 @@
       </section>
       <section>
         <div class="dj-section-title"><h2>Tipografia</h2><span aria-hidden="true">[ 003 ]</span></div>
-        <div><div class="text-display">Juciano Silva</div><span class="text-ui-label" style="color: var(--color-label)">text-display. Um por página. 44 px no telemóvel.</span></div>
-        <div><div class="text-title">Experiência</div><span class="text-ui-label" style="color: var(--color-label)">text-title. Título de secção.</span></div>
-        <div><div class="text-lead">Full Stack Software Developer</div><span class="text-ui-label" style="color: var(--color-label)">text-lead. Frase de apoio ao título.</span></div>
-        <div><div class="text-card-title">Assessment Platform</div><span class="text-ui-label" style="color: var(--color-label)">text-card-title. Título de folha e de experiência.</span></div>
-        <div><div class="text-body">Desenvolvo aplicações empresariais, APIs e soluções web.</div><span class="text-ui-label" style="color: var(--color-label)">text-body. Texto corrido, até 78 caracteres por linha.</span></div>
-        <div><div class="text-code-label">[ 003 ]</div><span class="text-ui-label" style="color: var(--color-label)">text-code-label. Etiquetas, datas, botões e números de folha.</span></div>
-        <div><div class="text-ui-label">01 FRONTEND</div><span class="text-ui-label" style="color: var(--color-label)">text-ui-label. Cotas e legendas. O tamanho mínimo.</span></div>
+        <div><div class="dj-text-display">Juciano Silva</div><span class="dj-text-ui-label" style="color: var(--color-label)">dj-text-display. Um por página. 44 px no telemóvel.</span></div>
+        <div><div class="dj-text-title">Experiência</div><span class="dj-text-ui-label" style="color: var(--color-label)">dj-text-title. Título de secção.</span></div>
+        <div><div class="dj-text-lead">Full Stack Software Developer</div><span class="dj-text-ui-label" style="color: var(--color-label)">dj-text-lead. Frase de apoio ao título.</span></div>
+        <div><div class="dj-text-card-title">Assessment Platform</div><span class="dj-text-ui-label" style="color: var(--color-label)">dj-text-card-title. Título de folha e de experiência.</span></div>
+        <div><div class="dj-text-body">Desenvolvo aplicações empresariais, APIs e soluções web.</div><span class="dj-text-ui-label" style="color: var(--color-label)">dj-text-body. Texto corrido, até 78 caracteres por linha.</span></div>
+        <div><div class="dj-text-code-label">[ 003 ]</div><span class="dj-text-ui-label" style="color: var(--color-label)">dj-text-code-label. Etiquetas, datas, botões e números de folha.</span></div>
+        <div><div class="dj-text-ui-label">01 FRONTEND</div><span class="dj-text-ui-label" style="color: var(--color-label)">dj-text-ui-label. Cotas e legendas. O tamanho mínimo.</span></div>
       </section>
       <section class="dj-reveal">
         <div class="dj-section-title"><h2>Nome com cota</h2><span aria-hidden="true">[ 004 ]</span></div>
@@ -155,7 +155,7 @@ document.querySelector('#montar').addEventListener('click', () => toggle());</co
         <p>Botão que se levanta e mostra a folha laranja por baixo. O invólucro <code>.dj-btn</code> é a folha; o <code>&lt;button></code> ou <code>&lt;a></code> fica lá dentro.</p>
         <div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-  <span class="dj-btn dj-btn--primary"><button type="button">Guardar</button></span>
+  <span class="dj-btn dj-btn--primary dj-btn--grow"><button type="button">Guardar</button></span>
   <span class="dj-btn"><a href="#">GitHub</a></span>
   <span class="dj-btn"><button type="button" disabled>A guardar</button></span>
 </div>
@@ -163,7 +163,7 @@ document.querySelector('#montar').addEventListener('click', () => toggle());</co
         <details>
           <summary>Código</summary>
           <pre><code>&lt;div style="display: flex; flex-wrap: wrap; gap: 16px">
-  &lt;span class="dj-btn dj-btn--primary">&lt;button type="button">Guardar&lt;/button>&lt;/span>
+  &lt;span class="dj-btn dj-btn--primary dj-btn--grow">&lt;button type="button">Guardar&lt;/button>&lt;/span>
   &lt;span class="dj-btn">&lt;a href="#">GitHub&lt;/a>&lt;/span>
   &lt;span class="dj-btn">&lt;button type="button" disabled>A guardar&lt;/button>&lt;/span>
 &lt;/div></code></pre>
@@ -176,13 +176,13 @@ document.querySelector('#montar').addEventListener('click', () => toggle());</co
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
   <div class="dj-sheet">
     <article>
-      <h3 class="text-card-title" style="margin: 0 0 8px">DevJucs</h3>
+      <h3 class="dj-text-card-title" style="margin: 0 0 8px">DevJucs</h3>
       <p style="margin: 0">Site público e painel de administração próprio.</p>
     </article>
   </div>
   <div class="dj-sheet is-selected">
     <article>
-      <h3 class="text-card-title" style="margin: 0 0 8px">Seleccionada</h3>
+      <h3 class="dj-text-card-title" style="margin: 0 0 8px">Seleccionada</h3>
       <p style="margin: 0">A folha de trás fica em destaque.</p>
     </article>
   </div>
@@ -193,13 +193,13 @@ document.querySelector('#montar').addEventListener('click', () => toggle());</co
           <pre><code>&lt;div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
   &lt;div class="dj-sheet">
     &lt;article>
-      &lt;h3 class="text-card-title" style="margin: 0 0 8px">DevJucs&lt;/h3>
+      &lt;h3 class="dj-text-card-title" style="margin: 0 0 8px">DevJucs&lt;/h3>
       &lt;p style="margin: 0">Site público e painel de administração próprio.&lt;/p>
     &lt;/article>
   &lt;/div>
   &lt;div class="dj-sheet is-selected">
     &lt;article>
-      &lt;h3 class="text-card-title" style="margin: 0 0 8px">Seleccionada&lt;/h3>
+      &lt;h3 class="dj-text-card-title" style="margin: 0 0 8px">Seleccionada&lt;/h3>
       &lt;p style="margin: 0">A folha de trás fica em destaque.&lt;/p>
     &lt;/article>
   &lt;/div>
@@ -332,11 +332,11 @@ document.querySelector('#montar').addEventListener('click', () => toggle());</co
         <div>
 <ol class="dj-timeline" style="--progress: 0.5">
   <li class="is-reached">
-    <h3 class="text-card-title" style="margin: 0 0 8px">Software Developer</h3>
+    <h3 class="dj-text-card-title" style="margin: 0 0 8px">Software Developer</h3>
     <span class="dj-status">09/2025 - Presente</span>
   </li>
   <li>
-    <h3 class="text-card-title" style="margin: 0 0 8px">Desenvolvedor .NET</h3>
+    <h3 class="dj-text-card-title" style="margin: 0 0 8px">Desenvolvedor .NET</h3>
     <span class="dj-status">05/2025 - 10/2025</span>
   </li>
 </ol>
@@ -345,11 +345,11 @@ document.querySelector('#montar').addEventListener('click', () => toggle());</co
           <summary>Código</summary>
           <pre><code>&lt;ol class="dj-timeline" style="--progress: 0.5">
   &lt;li class="is-reached">
-    &lt;h3 class="text-card-title" style="margin: 0 0 8px">Software Developer&lt;/h3>
+    &lt;h3 class="dj-text-card-title" style="margin: 0 0 8px">Software Developer&lt;/h3>
     &lt;span class="dj-status">09/2025 - Presente&lt;/span>
   &lt;/li>
   &lt;li>
-    &lt;h3 class="text-card-title" style="margin: 0 0 8px">Desenvolvedor .NET&lt;/h3>
+    &lt;h3 class="dj-text-card-title" style="margin: 0 0 8px">Desenvolvedor .NET&lt;/h3>
     &lt;span class="dj-status">05/2025 - 10/2025&lt;/span>
   &lt;/li>
 &lt;/ol></code></pre>

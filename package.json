@@ -1,12 +1,15 @@
 {
   "name": "@devjucs/design-system",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Design system da marca DevJucs",
   "type": "module",
   "private": true,
   "license": "UNLICENSED",
   "exports": {
-    ".": "./js/devjucs.js",
+    ".": {
+      "types": "./js/devjucs.d.ts",
+      "default": "./js/devjucs.js"
+    },
     "./css": "./css/devjucs.css",
     "./tailwind": "./css/tailwind.css",
     "./tokens": "./tokens.json",
