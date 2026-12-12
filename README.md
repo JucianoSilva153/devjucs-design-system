@@ -42,6 +42,7 @@ Sem npm (Blazor, por exemplo), copiar `css/devjucs.css`, `js/devjucs.js` e `font
 | `css/components.css` | Componentes (`.dj-…`) |
 | `js/devjucs.js` | Tema, entradas ao rolar, régua, mira e pilha |
 | `components/*.md` | Regras e exemplo de cada componente |
+| `motion/apresentacao.html` | Animação de apresentação; o vídeo exportado não vai para o Git |
 | `logo/`, `fonts/` | Logo em SVG e PNG; fontes com a licença OFL |
 
 ## Alterar
